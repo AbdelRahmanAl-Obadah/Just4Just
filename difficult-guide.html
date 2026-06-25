@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="description" content="دليل المواد الصعبة - تقييم المواد الدراسية بدون تسجيل">
+    <title>دليل المواد الصعبة | just4just-JO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+    <style>
+        /* أنماط إضافية لدليل المواد الصعبة */
+        .guide-container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+            padding: 0 20px;
+        }
+        .guide-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .guide-header h1 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .guide-header h1 i {
+            color: var(--primary);
+            background: rgba(74,108,247,0.1);
+            padding: 0.5rem;
+            border-radius: 20px;
+        }
+        .guide-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        /* فلتر الجامعات */
+        .university-filter {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .university-filter select {
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: 2px solid var(--border);
+            background: white;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            min-width: 250px;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .dark-theme .university-filter select {
+            background: #2d3748;
+            color: white;
+            border-color: #4a5568;
+        }
+        .university-filter select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74,108,247,0.2);
+        }
+        .university-filter button {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        .university-filter button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .subjects-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .subject-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+        }
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(74,108,247,0.15);
+        }
+        .dark-theme .subject-card {
+            background: #2d3748;
+            border-color: #4a5568;
+        }
+        .subject-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        .university-badge {
+            display: inline-block;
+            background: rgba(74,108,247,0.1);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .rating-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .stat-item {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+        .dark-theme .stat-item {
+            background: #4a5568;
+        }
+        .stat-item .label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+        .stat-item .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .rating-count {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+        .rate-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border);
+        }
+        .rate-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--dark);
+        }
+        .rating-sliders {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .slider-group label {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        .slider-group input {
+            width: 100%;
+        }
+        .slider-value {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .rate-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .btn-rate {
+            flex: 1;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-rate:hover {
+            background: var(--primary-dark);
+        }
+        .btn-rate:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .message {
+            text-align: center;
+            padding: 8px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .message.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .add-subject-form {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .dark-theme .add-subject-form {
+            background: #2d3748;
+        }
+        .add-subject-form h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .add-subject-form input,
+        .add-subject-form select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            background: #f8f9ff;
+            font-family: 'Cairo', sans-serif;
+        }
+        .dark-theme .add-subject-form input,
+        .dark-theme .add-subject-form select {
+            background: #4a5568;
+            color: white;
+            border-color: #4a5568;
+        }
+        .add-subject-form button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        .add-subject-form button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* تجاوب */
+        @media (max-width: 768px) {
+            .subjects-list {
+                grid-template-columns: 1fr;
+            }
+            .guide-header h1 {
+                font-size: 2rem;
+            }
+            .university-filter {
+                flex-direction: column;
+                align-items: center;
+            }
+            .university-filter select,
+            .university-filter button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* شاشة التحميل */
+        .loading-state {
+            text-align: center;
+            padding: 60px;
+            color: var(--gray);
+        }
+        .loading-state .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader">
+            <div class="book">
+                <div class="inner">
+                    <div class="left"></div>
+                    <div class="middle"></div>
+                    <div class="right"></div>
+                </div>
+                <ul>
+                    <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+                </ul>
+            </div>
+            <p>جاري تحميل الدليل...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">just4just</span>
+                    <span class="logo-tag">-JO التعليمية</span>
+                </div>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link" data-text="الرئيسية">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </a>
+
+                <!-- قائمة إجباري الجامعة -->
+               
+
+                <!-- رابط دليل المواد الصعبة (نشط) -->
+                <a href="difficult-guide.html" class="nav-link active" data-text="دليل المواد الصعبة">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>دليل المواد الصعبة</span>
+                </a>
+
+                <!-- روابط سريعة للأدوات -->
+                <a href="index.html#schedule" class="nav-link" data-text="جدول المحاضرات">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>جدول المحاضرات</span>
+                </a>
+                <a href="index.html#grade-predictor" class="nav-link" data-text="توقع العلامة">
+                    <i class="fas fa-chart-line"></i>
+                    <span>توقع العلامة</span>
+                </a>
+                <a href="gpa.html" class="nav-link" data-text="حساب المعدل">
+                    <i class="fas fa-calculator"></i>
+                    <span>حساب المعدل</span>
+                </a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <button class="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي للصفحة -->
+    <div class="guide-container">
+        <div class="guide-header">
+            <h1>
+                <i class="fas fa-chart-bar"></i>
+                دليل المواد الصعبة
+            </h1>
+            <p>قيم المواد وساعد زملائك في معرفة صعوبة المواد ومتطلباتها حسب جامعتك</p>
+        </div>
+
+        <!-- فلتر الجامعة -->
+        <div class="university-filter">
+            <select id="universityFilter">
+                <option value="all">جميع الجامعات</option>
+                <option value="الجامعة الأردنية">الجامعة الأردنية</option>
+                <option value="جامعة العلوم والتكنولوجيا الأردنية">جامعة العلوم والتكنولوجيا الأردنية</option>
+                <option value="جامعة اليرموك">جامعة اليرموك</option>
+                <option value="الجامعة الهاشمية">الجامعة الهاشمية</option>
+                <option value="جامعة مؤتة">جامعة مؤتة</option>
+                <option value="جامعة العلوم التطبيقية الخاصة">جامعة العلوم التطبيقية الخاصة</option>
+                <option value="جامعة عمان الأهلية">جامعة عمان الأهلية</option>
+                <option value="جامعة البلقاء التطبيقية">جامعة البلقاء التطبيقية</option>
+                <option value="جامعة الزيتونة الأردنية">جامعة الزيتونة الأردنية</option>
+                <option value="جامعة الشرق الأوسط">جامعة الشرق الأوسط</option>
+            </select>
+            <button id="applyFilter">تطبيق الفلتر</button>
+        </div>
+
+        <!-- قائمة المواد -->
+        <div id="subjectsList" class="subjects-list">
+            <div class="loading-state">
+                <div class="loader"></div>
+                <p>جاري تحميل المواد...</p>
+            </div>
+        </div>
+
+        <!-- نموذج إضافة مادة جديدة -->
+        <div class="add-subject-form">
+            <h2><i class="fas fa-plus-circle"></i> إضافة مادة جديدة</h2>
+            <input type="text" id="newSubjectName" placeholder="اسم المادة (مثال: رياضيات 101)" required>
+            
+            <select id="newSubjectUniversity" required>
+                <option value="">اختر جامعتك</option>
+                <option value="الجامعة الأردنية">الجامعة الأردنية</option>
+                <option value="جامعة العلوم والتكنولوجيا الأردنية">جامعة العلوم والتكنولوجيا الأردنية</option>
+                <option value="جامعة اليرموك">جامعة اليرموك</option>
+                <option value="الجامعة الهاشمية">الجامعة الهاشمية</option>
+                <option value="جامعة مؤتة">جامعة مؤتة</option>
+                <option value="جامعة العلوم التطبيقية الخاصة">جامعة العلوم التطبيقية الخاصة</option>
+                <option value="جامعة عمان الأهلية">جامعة عمان الأهلية</option>
+                <option value="جامعة البلقاء التطبيقية">جامعة البلقاء التطبيقية</option>
+                <option value="جامعة الزيتونة الأردنية">جامعة الزيتونة الأردنية</option>
+                <option value="جامعة الشرق الأوسط">جامعة الشرق الأوسط</option>
+            </select>
+
+            <button id="addSubjectBtn">إرسال المادة للمراجعة</button>
+            <div id="addMessage" class="message" style="display: none;"></div>
+            <p style="font-size: 0.9rem; color: var(--gray); margin-top: 10px;">
+                <i class="fas fa-info-circle"></i> بعد الإضافة، ستتم مراجعة المادة من قبل المشرف قبل ظهورها.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>just4just-JO</span>
+                </div>
+                <p class="footer-description">
+                    منصة تعليمية تهدف إلى توفير أفضل الموارد التعليمية 
+                    للطلاب الأردنيين مجاناً وبجودة عالية.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="difficult-guide.html">دليل المواد الصعبة</a></li>
+                    <li><a href="gpa.html">حاسبة المعدل</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الدعم</h3>
+                <ul class="footer-links">
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 just4just-JO. جميع الحقوق محفوظة</p>
+        </div>
+        
+        <div class="footer-waves">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    
+    <!-- Main JavaScript (يحتوي على DifficultGuide وجميع الكلاسات الأخرى) -->
+    <script src="app.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تهيئة دليل المواد الصعبة بعد تحميل الصفحة
+            if (window.DifficultGuide) {
+                window.guide = new DifficultGuide();
+            } else {
+                console.error('DifficultGuide غير معرفة. تأكد من تحميل app.js');
+            }
+        });
+    </script>
+</body>
+</html>

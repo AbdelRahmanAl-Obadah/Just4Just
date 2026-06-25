@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>حاسبة المعدل | just4just-JO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EDRH4592Q7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-EDRH4592Q7');
+</script>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader">
+            <div class="book">
+                <div class="inner">
+                    <div class="left"></div>
+                    <div class="middle"></div>
+                    <div class="right"></div>
+                </div>
+                <ul>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                </ul>
+            </div>
+            <p>جاري تحميل حاسبة المعدل...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+<nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">just4just</span>
+                    <span class="logo-tag">-JO التعليمية</span>
+                </div>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active" data-text="الرئيسية">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </a>
+
+                <!-- قائمة إجباري الجامعة المنسدلة -->
+                
+
+             
+
+                <!-- أدوات جديدة مشوقة -->
+                <a href="schedule.html" class="nav-link" data-text="جدول المحاضرات">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>جدول المحاضرات</span>
+                </a>
+                <a href="markscalc.html" class="nav-link" data-text="توقع العلامة">
+                    <i class="fas fa-chart-line"></i>
+                    <span>توقع العلامة</span>
+                </a>
+                <a href="study-planner.html" class="nav-link" data-text="مخطط الدراسة">
+                    <i class="fas fa-tasks"></i>
+                    <span>مخطط الدراسة</span>
+                </a>
+                <a href="gpa.html" class="nav-link" data-text="حساب المعدل">
+                    <i class="fas fa-calculator"></i>
+                    <span>حساب المعدل</span>
+                </a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <button class="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- GPA Calculator -->
+    <main class="gpa-container">
+        <div class="gpa-header animate__animated animate__fadeIn">
+            <h1 class="gradient-text">حاسبة المعدل التراكمي</h1>
+            <p class="gpa-subtitle">احسب معدلك بنظام 4.2 بدقة وسهولة</p>
+        </div>
+
+        <!-- قسم المعدل التراكمي السابق -->
+        <div class="previous-gpa-section animate__animated animate__fadeInUp">
+            <div class="section-header">
+                <h2><i class="fas fa-history"></i> بيانات المعدل السابق لحساب التراكمي (اختياري)</h2>
+                <div class="toggle-switch-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="enablePreviousGPA">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label">تفعيل</span>
+                </div>
+            </div>
+            
+            <div class="previous-inputs-container" id="previousInputsContainer">
+                <div class="prev-input-row">
+                    <div class="prev-input-group">
+                        <label for="prevGPAInput">
+                            <i class="fas fa-chart-line"></i>
+                            المعدل التراكمي الحالي
+                        </label>
+                        <div class="prev-input-wrapper">
+                            <input 
+    type="text" 
+    id="prevGPAInput" 
+    inputmode="decimal" 
+    placeholder="مثال: 3.5"
+    class="prev-input-field"
+>
+                            <span class="prev-input-suffix">/ 4.2</span>
+                        </div>
+                    </div>
+                    
+                    <div class="prev-input-group">
+                        <label for="prevHoursInput">
+                            <i class="fas fa-clock"></i>
+                            الساعات المقطوعة
+                        </label>
+                        <div class="prev-input-wrapper">
+                            <input 
+                                type="number" 
+                                id="prevHoursInput" 
+                                min="0" 
+                                step="1" 
+                                placeholder="مثال: 60"
+                                class="prev-input-field"
+                            >
+                            <span class="prev-input-suffix">ساعة</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="prev-info-box">
+                    <div class="prev-info-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="prev-info-content">
+                        <p class="prev-info-title">كيف يعمل؟</p>
+                        <p class="prev-info-desc">
+                            عند تفعيل هذا الخيار، سيتم حساب المعدل التراكمي النهائي بناءً على المعدل السابق والساعات المقطوعة سابقاً بالإضافة إلى مواد الفصل الحالي.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- حاسبة المواد -->
+        <div class="calculator-section animate__animated animate__fadeInUp">
+            <div class="section-header">
+                <h2><i class="fas fa-calculator"></i> أضف موادك</h2>
+                <button class="btn btn-primary" id="addCourse">
+                    <i class="fas fa-plus"></i> إضافة مادة
+                </button>
+            </div>
+            
+            <!-- زر تبديل نظام الدرجات -->
+            <div class="grade-system-toggle">
+                <span class="toggle-label">نظام الدرجات:</span>
+                <button id="gradeSystemBtn" class="btn btn-secondary">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>4.2</span>
+                </button>
+                <span class="toggle-hint">(مع A+)</span>
+            </div>
+            
+            <div class="courses-list" id="coursesList">
+                <!-- المواد ستضاف هنا -->
+            </div>
+            
+            <div class="calculator-actions">
+                <button class="btn btn-success" id="calculateGPA">
+                    <i class="fas fa-calculator"></i> احسب المعدل
+                </button>
+                <button class="btn btn-secondary" id="resetCalculator">
+                    <i class="fas fa-redo"></i> إعادة تعيين
+                </button>
+            </div>
+        </div>
+
+        <!-- النتائج -->
+        <div class="results-section animate__animated animate__fadeInUp" id="resultsSection">
+            <h2><i class="fas fa-chart-line"></i> النتائج</h2>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="result-content">
+                        <h3>المعدل التراكمي</h3>
+                        <div class="result-value" id="cumulativeGPA">0.00</div>
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="result-content">
+                        <h3>معدل الفصل</h3>
+                        <div class="result-value" id="semesterGPA">0.00</div>
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="result-content">
+                        <h3>مجموع الساعات</h3>
+                        <div class="result-value" id="totalHours">0</div>
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="result-content">
+                        <h3>النقاط الكلية</h3>
+                        <div class="result-value" id="totalPoints">0.00</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gpa-chart" id="gpaChart">
+                <!-- الرسم البياني سيظهر هنا -->
+            </div>
+        </div>
+
+        <!-- معلومات مساعدة -->
+        <div class="help-section animate__animated animate__fadeInUp">
+            <h2><i class="fas fa-question-circle"></i> كيفية الاستخدام</h2>
+            <div class="help-content">
+                <div class="help-item">
+                    <div class="help-icon">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="help-text">
+                        <h3>أضف المواد</h3>
+                        <p>انقر على زر "إضافة مادة" لإضافة جميع موادك الدراسية</p>
+                    </div>
+                </div>
+                
+                <div class="help-item">
+                    <div class="help-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <div class="help-text">
+                        <h3>أدخل البيانات</h3>
+                        <p>أدخل اسم المادة وعدد ساعاتها ودرجتك</p>
+                    </div>
+                </div>
+                
+                <div class="help-item">
+                    <div class="help-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="help-text">
+                        <h3>احسب المعدل</h3>
+                        <p>انقر على زر "احسب المعدل" للحصول على النتائج</p>
+                    </div>
+                </div>
+                
+                <div class="help-item">
+                    <div class="help-icon">
+                        <i class="fas fa-save"></i>
+                    </div>
+                    <div class="help-text">
+                        <h3>احفظ النتائج</h3>
+                        <p>يمكنك حفظ النتائج لاستخدامها لاحقاً</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>just4just-JO</span>
+                </div>
+                <p class="footer-description">
+                    منصة تعليمية تهدف إلى توفير أفضل الموارد التعليمية 
+                    للطلاب الأردنيين مجاناً وبجودة عالية.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="/">الرئيسية</a></li>
+                    <li><a href="/#universitySubjects">المواد الجامعية</a></li>
+                    <li><a href="/#subjects">المواد العامة</a></li>
+                    <li><a href="/#features">المميزات</a></li>
+                    <li><a href="gpa.html">حاسبة المعدل</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الدعم</h3>
+                <ul class="footer-links">
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>النشرة البريدية</h3>
+                <p>اشترك ليصلك كل جديد</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="بريدك الإلكتروني" required>
+                    <button type="submit">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 just4just-JO. جميع الحقوق محفوظة</p>
+            <p>صمم بـ <i class="fas fa-heart"></i> للطلاب</p>
+        </div>
+        
+        <div class="footer-waves">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+    
+    <!-- GPA Calculator JavaScript -->
+    <script src="app.js"></script>
+    
+    <!-- الأنماط الخاصة بقسم المعدل السابق -->
+    <style>
+    /* أنماط قسم المعدل السابق */
+    .previous-gpa-section {
+        background: linear-gradient(135deg, var(--card-bg) 0%, rgba(255, 255, 255, 0.05) 100%);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 32px;
+        border: 1px solid rgba(74, 108, 247, 0.1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        backdrop-filter: blur(10px);
+    }
+
+    .previous-gpa-section .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(74, 108, 247, 0.1);
+    }
+
+    .previous-gpa-section h2 {
+        color: var(--text-color);
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .previous-gpa-section h2 i {
+        color: #6C63FF;
+        background: rgba(108, 99, 255, 0.1);
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .toggle-switch-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 56px;
+        height: 28px;
+    }
+
+    .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, #E0E0E0 0%, #B0B0B0 100%);
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        border-radius: 34px;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 4px;
+        bottom: 4px;
+        background: white;
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        border-radius: 50%;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    input:checked + .toggle-slider {
+        background: linear-gradient(90deg, #4A6CF7 0%, #6C63FF 100%);
+    }
+
+    input:checked + .toggle-slider:before {
+        transform: translateX(28px);
+        box-shadow: 0 2px 4px rgba(74, 108, 247, 0.3);
+    }
+
+    .toggle-label {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+    input:checked ~ .toggle-label {
+        color: var(--primary);
+    }
+
+    .previous-inputs-container {
+        display: none;
+        animation: fadeInUp 0.5s ease;
+    }
+
+    .previous-inputs-container.show {
+        display: block;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .prev-input-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin-bottom: 20px;
+    }
+
+    .prev-input-group {
+        margin-bottom: 0;
+    }
+
+    .prev-input-group label {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--text-color);
+        font-weight: 500;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .prev-input-group label i {
+        color: #6C63FF;
+        font-size: 1.1rem;
+    }
+
+    .prev-input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .prev-input-field {
+        width: 100%;
+        padding: 14px 16px;
+        padding-right: 70px;
+        border: 2px solid rgba(74, 108, 247, 0.2);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-color);
+        font-size: 1rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .prev-input-field:focus {
+        outline: none;
+        border-color: #6C63FF;
+        box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.15);
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .prev-input-field::placeholder {
+        color: var(--text-tertiary);
+        opacity: 0.7;
+    }
+
+    .prev-input-suffix {
+        position: absolute;
+        right: 16px;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-weight: 500;
+        pointer-events: none;
+    }
+
+    .prev-info-box {
+        background: linear-gradient(135deg, rgba(74, 108, 247, 0.08) 0%, rgba(108, 99, 255, 0.08) 100%);
+        border: 1px solid rgba(108, 99, 255, 0.15);
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        animation: fadeIn 0.6s ease;
+    }
+
+    .prev-info-icon {
+        background: linear-gradient(135deg, #4A6CF7, #6C63FF);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    .prev-info-content {
+        flex: 1;
+    }
+
+    .prev-info-title {
+        color: var(--text-color);
+        font-weight: 600;
+        margin-bottom: 6px;
+        font-size: 1rem;
+    }
+
+    .prev-info-desc {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    /* أنماط زر تبديل نظام الدرجات */
+    .grade-system-toggle {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0;
+        padding: 12px 20px;
+        background: rgba(74, 108, 247, 0.05);
+        border-radius: 50px;
+        border: 1px solid rgba(74, 108, 247, 0.1);
+        width: fit-content;
+    }
+
+    .grade-system-toggle .toggle-label {
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+
+    .grade-system-toggle .btn {
+        border-radius: 30px;
+        padding: 8px 20px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+    }
+
+    .grade-system-toggle .btn i {
+        font-size: 0.9rem;
+    }
+
+    .grade-system-toggle .toggle-hint {
+        color: var(--text-tertiary);
+        font-size: 0.85rem;
+    }
+
+    /* أنماط الثيم الداكن */
+    .dark-theme .previous-gpa-section {
+        background: linear-gradient(135deg, rgba(30, 30, 40, 0.8) 0%, rgba(20, 20, 30, 0.4) 100%);
+        border: 1px solid rgba(108, 99, 255, 0.15);
+    }
+
+    .dark-theme .prev-input-field {
+        background: rgba(255, 255, 255, 0.03);
+        border-color: rgba(108, 99, 255, 0.25);
+    }
+
+    .dark-theme .prev-input-field:focus {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .dark-theme .prev-info-box {
+        background: linear-gradient(135deg, rgba(74, 108, 247, 0.1) 0%, rgba(108, 99, 255, 0.1) 100%);
+        border-color: rgba(108, 99, 255, 0.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .previous-gpa-section {
+            padding: 20px;
+        }
+        
+        .section-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .prev-input-row {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .prev-info-box {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .prev-info-icon {
+            margin: 0 auto;
+        }
+
+        .grade-system-toggle {
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    }
+    </style>
+
+    <!-- تحسينات القائمة للجوال -->
+    <script>
+        (function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+
+                navMenu.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth <= 768) {
+                            menuToggle.classList.remove('active');
+                            navMenu.classList.remove('active');
+                        }
+                    });
+                });
+            }
+
+            const dropdownToggles = document.querySelectorAll('.nav-dropdown > .dropdown-toggle');
+            
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const parent = this.closest('.nav-dropdown');
+                        const dropdownMenu = parent.querySelector('.dropdown-menu');
+                        
+                        document.querySelectorAll('.nav-dropdown .dropdown-menu.show').forEach(menu => {
+                            if (menu !== dropdownMenu) {
+                                menu.classList.remove('show');
+                            }
+                        });
+                        
+                        dropdownMenu.classList.toggle('show');
+                    }
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.nav-dropdown')) {
+                    document.querySelectorAll('.nav-dropdown .dropdown-menu.show').forEach(menu => {
+                        menu.classList.remove('show');
+                    });
+                }
+            });
+
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    if (navMenu) navMenu.classList.remove('active');
+                    if (menuToggle) menuToggle.classList.remove('active');
+                    document.querySelectorAll('.nav-dropdown .dropdown-menu.show').forEach(menu => {
+                        menu.classList.remove('show');
+                    });
+                }
+            });
+        })();
+    </script>
+    <!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EDRH4592Q7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-EDRH4592Q7');
+</script>
+</body>
+</html>

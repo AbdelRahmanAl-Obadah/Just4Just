@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>توقع العلامة النهائية | just4just-JO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EDRH4592Q7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-EDRH4592Q7');
+</script>
+
+    <style>
+        .predictor-container {
+            max-width: 1200px;
+            margin: 100px auto 2rem;
+            padding: 0 2rem;
+        }
+        .predictor-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .dark-theme .predictor-card {
+            background: #2d3748;
+            border-color: #4a5568;
+        }
+        .components-list {
+            margin: 2rem 0;
+        }
+        .component-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            background: #f8f9ff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .component-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .dark-theme .component-item {
+            background: #4a5568;
+        }
+        .component-item input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            background: white;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .component-item input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74,108,247,0.2);
+            outline: none;
+        }
+        .dark-theme .component-item input {
+            background: #1a202c;
+            border-color: #4a5568;
+            color: #f8f9fa;
+        }
+        .component-item .remove-component {
+            width: 40px;
+            height: 40px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .component-item .remove-component:hover {
+            background: #c0392b;
+            transform: scale(1.1) rotate(90deg);
+        }
+        .bonus-section {
+            background: #e3f2fd;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            border-right: 4px solid var(--primary);
+        }
+        .dark-theme .bonus-section {
+            background: #2c3e50;
+        }
+        .bonus-section label {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+        }
+        .bonus-section input {
+            width: 120px;
+            padding: 0.8rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+        }
+        .result-box {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 2rem 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+        .result-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        .result-box.highlight {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(74,108,247,0.4);
+        }
+        .result-box.highlight::before {
+            opacity: 0.5;
+            animation: rotate 10s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .result-box .final-grade {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 1rem 0;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .result-box .final-grade.pop {
+            animation: pop 0.5s ease;
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .grade-letter {
+            font-size: 2rem;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+        .total-scores {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .btn-add, .btn-save, .btn-reset, .btn-party {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        .btn-add {
+            background: var(--success);
+            color: white;
+            border: 2px solid var(--success);
+        }
+        .btn-add:hover {
+            background: #27ae60;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(46,204,113,0.3);
+        }
+        .btn-save {
+            background: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+        .btn-save:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(74,108,247,0.3);
+        }
+        .btn-reset {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-reset:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .btn-party {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            color: white;
+            border: 2px solid transparent;
+            animation: partyGlow 2s infinite;
+        }
+        .btn-party:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(240,147,251,0.5);
+        }
+        @keyframes partyGlow {
+            0% { box-shadow: 0 0 10px #f093fb; }
+            50% { box-shadow: 0 0 20px #f5576c; }
+            100% { box-shadow: 0 0 10px #f093fb; }
+        }
+        .warning-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+            padding: 0.5rem;
+            background: rgba(231,76,60,0.1);
+            border-radius: 8px;
+            border-right: 3px solid #e74c3c;
+        }
+        .warning-message.show {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+        @keyframes shake {
+            0%,100%{ transform: translateX(0); }
+            20%{ transform: translateX(-5px); }
+            40%{ transform: translateX(5px); }
+            60%{ transform: translateX(-3px); }
+            80%{ transform: translateX(3px); }
+        }
+        .confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        /* تأثيرات الاحتفال الإضافية */
+        .party-mode .predictor-card {
+            animation: cardShake 0.5s infinite;
+        }
+        @keyframes cardShake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(1deg); }
+            75% { transform: rotate(-1deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .party-mode .component-item {
+            animation: rainbow 0.5s infinite;
+        }
+        @keyframes rainbow {
+            0% { background-color: #ffadad; }
+            25% { background-color: #ffd6a5; }
+            50% { background-color: #fdffb6; }
+            75% { background-color: #caffbf; }
+            100% { background-color: #9bf6ff; }
+        }
+        .dark-theme .party-mode .component-item {
+            animation: rainbowDark 0.5s infinite;
+        }
+        @keyframes rainbowDark {
+            0% { background-color: #6b4f4f; }
+            25% { background-color: #6b6b4f; }
+            50% { background-color: #4f6b4f; }
+            75% { background-color: #4f6b6b; }
+            100% { background-color: #4f4f6b; }
+        }
+        .btn-party i {
+            animation: spin 2s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @media (max-width: 768px) {
+            .component-item {
+                grid-template-columns: 1fr;
+            }
+            .component-item .remove-component {
+                width: 100%;
+            }
+            .bonus-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .actions {
+                flex-direction: column;
+            }
+            .btn-add, .btn-save, .btn-reset, .btn-party {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">just4just</span>
+                    <span class="logo-tag">-JO التعليمية</span>
+                </div>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active" data-text="الرئيسية">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </a>
+
+                <!-- قائمة إجباري الجامعة المنسدلة -->
+                
+
+               
+
+                <!-- أدوات جديدة مشوقة -->
+                <a href="schedule.html" class="nav-link" data-text="جدول المحاضرات">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>جدول المحاضرات</span>
+                </a>
+                <a href="markscalc.html" class="nav-link" data-text="توقع العلامة">
+                    <i class="fas fa-chart-line"></i>
+                    <span>توقع العلامة</span>
+                </a>
+                <a href="study-planner.html" class="nav-link" data-text="مخطط الدراسة">
+                    <i class="fas fa-tasks"></i>
+                    <span>مخطط الدراسة</span>
+                </a>
+                <a href="gpa.html" class="nav-link" data-text="حساب المعدل">
+                    <i class="fas fa-calculator"></i>
+                    <span>حساب المعدل</span>
+                </a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <button class="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="predictor-container">
+        <div class="predictor-card animate__animated animate__fadeIn">
+            <h1 class="section-title" style="margin-bottom: 2rem;">
+                <span class="title-decorator"></span>
+                <i class="fas fa-chart-line"></i>
+                توقع العلامة النهائية
+                <span class="title-decorator"></span>
+            </h1>
+            <p class="section-subtitle">أضف مكونات التقييم، أدخل العلامة التي حصلت عليها والعلامة الكاملة لكل مكون</p>
+
+            <div class="components-list" id="componentsList"></div>
+
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                <button class="btn-add" id="addComponentBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    أضف نشاط جديد
+                </button>
+                <button class="btn-party" id="partyBtn">
+                    <i class="fas fa-glass-cheers"></i>
+                    احتفال 🎉
+                </button>
+            </div>
+
+            <div class="bonus-section">
+                <label><i class="fas fa-gift"></i> البونص</label>
+                <input type="number" id="bonusInput" min="0" step="0.01" value="0">
+                <span class="total-scores" id="totalInfo">0.00 / 0.00</span>
+            </div>
+            <div id="warningMessage" class="warning-message"></div>
+
+            <div class="result-box" id="resultBox">
+                <div>العلامة النهائية</div>
+                <div class="final-grade" id="finalGrade">0.00</div>
+                <div class="grade-letter" id="gradeLetter">-</div>
+                <div class="total-scores" id="percentageDetail">0%</div>
+            </div>
+
+            <div class="actions">
+                <button class="btn-save" id="saveBtn"><i class="fas fa-save"></i> حفظ</button>
+                <button class="btn-reset" id="resetBtn"><i class="fas fa-redo"></i> إعادة تعيين</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo"><i class="fas fa-graduation-cap"></i><span>just4just-JO</span></div>
+                <p class="footer-description">منصة تعليمية للطلاب الأردنيين</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 just4just-JO</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+    <script>
+        (function() {
+            // نظام الدرجات
+            const gradeSystem = [
+                { min: 95, max: 100, letter: 'A+', points: 4.2 },
+                { min: 85, max: 94.99, letter: 'A', points: 4.0 },
+                { min: 80, max: 84.99, letter: 'A-', points: 3.75 },
+                { min: 77, max: 79.99, letter: 'B+', points: 3.5 },
+                { min: 73, max: 76.99, letter: 'B', points: 3.25 },
+                { min: 70, max: 72.99, letter: 'B-', points: 3.0 },
+                { min: 67, max: 69.99, letter: 'C+', points: 2.75 },
+                { min: 63, max: 66.99, letter: 'C', points: 2.5 },
+                { min: 60, max: 62.99, letter: 'C-', points: 2.25 },
+                { min: 57, max: 59.99, letter: 'D+', points: 2.0 },
+                { min: 53, max: 56.99, letter: 'D', points: 1.75 },
+                { min: 50, max: 52.99, letter: 'D-', points: 1.5 },
+                { min: 0, max: 49.99, letter: 'F', points: 0.5 }
+            ];
+
+            // عناصر الصفحة
+            const componentsList = document.getElementById('componentsList');
+            const addBtn = document.getElementById('addComponentBtn');
+            const partyBtn = document.getElementById('partyBtn');
+            const bonusInput = document.getElementById('bonusInput');
+            const totalInfo = document.getElementById('totalInfo');
+            const warning = document.getElementById('warningMessage');
+            const finalGrade = document.getElementById('finalGrade');
+            const gradeLetter = document.getElementById('gradeLetter');
+            const percentageDetail = document.getElementById('percentageDetail');
+            const saveBtn = document.getElementById('saveBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const resultBox = document.getElementById('resultBox');
+            const predictorCard = document.querySelector('.predictor-card');
+
+            let lastPercentage = 0;
+            let partyActive = false;
+            let partyInterval;
+
+            // دالة لإطلاق الاحتفال (confetti)
+            function launchConfetti() {
+                const canvas = document.createElement('canvas');
+                canvas.classList.add('confetti-canvas');
+                document.body.appendChild(canvas);
+                const ctx = canvas.getContext('2d');
+
+                function resizeCanvas() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+                window.addEventListener('resize', resizeCanvas);
+                resizeCanvas();
+
+                const particles = [];
+                const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722', '#795548'];
+
+                for (let i = 0; i < 150; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height - canvas.height,
+                        size: Math.random() * 8 + 4,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        speedX: Math.random() * 2 - 1,
+                        speedY: Math.random() * 3 + 2,
+                        rotation: Math.random() * 360,
+                        rotationSpeed: (Math.random() - 0.5) * 0.5
+                    });
+                }
+
+                function draw() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    let stillAlive = false;
+                    particles.forEach(p => {
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rotation * Math.PI / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                        ctx.restore();
+
+                        p.x += p.speedX;
+                        p.y += p.speedY;
+                        p.rotation += p.rotationSpeed;
+
+                        if (p.y < canvas.height + p.size) stillAlive = true;
+                    });
+
+                    if (stillAlive) {
+                        requestAnimationFrame(draw);
+                    } else {
+                        canvas.remove();
+                        window.removeEventListener('resize', resizeCanvas);
+                    }
+                }
+                draw();
+
+                setTimeout(() => {
+                    if (canvas.parentNode) canvas.remove();
+                }, 5000);
+            }
+
+            // دالة التحديث
+            function update() {
+                const items = document.querySelectorAll('.component-item');
+                let totalObtained = 0;
+                let totalFull = 0;
+                let error = '';
+
+                items.forEach(item => {
+                    const obtainedVal = item.querySelector('.comp-obtained').value;
+                    const fullVal = item.querySelector('.comp-total').value;
+
+                    const obtained = obtainedVal === '' ? 0 : parseFloat(obtainedVal);
+                    const full = fullVal === '' ? 0 : parseFloat(fullVal);
+
+                    if (obtained < 0) error = 'العلامة لا يمكن أن تكون سالبة';
+                    if (full <= 0 && fullVal !== '') error = 'العلامة النهائية يجب أن تكون > 0';
+                    if (obtained > full && full > 0) error = 'العلامة المحصلة أكبر من النهائية';
+
+                    totalObtained += obtained;
+                    totalFull += full;
+                });
+
+                const bonusVal = bonusInput.value;
+                const bonus = bonusVal === '' ? 0 : parseFloat(bonusVal);
+                if (bonus < 0) error = 'البونص لا يمكن أن يكون سالباً';
+                totalObtained += bonus;
+
+                if (totalFull > 100) error = 'مجموع العلامات النهائية تجاوز 100';
+
+                totalInfo.textContent = `${totalObtained.toFixed(2)} / ${totalFull.toFixed(2)}`;
+
+                let percentage = 0;
+                if (totalFull > 0) percentage = (totalObtained / totalFull) * 100;
+                percentage = Math.min(100, Math.max(0, percentage));
+
+                if (percentage !== lastPercentage) {
+                    finalGrade.classList.add('pop');
+                    setTimeout(() => finalGrade.classList.remove('pop'), 500);
+
+                    if (percentage >= 95 || (percentage - lastPercentage) > 15) {
+                        launchConfetti();
+                        resultBox.classList.add('highlight');
+                        setTimeout(() => resultBox.classList.remove('highlight'), 1000);
+                    }
+                }
+
+                finalGrade.textContent = percentage.toFixed(2);
+                percentageDetail.textContent = percentage.toFixed(2) + '%';
+
+                const grade = gradeSystem.find(g => percentage >= g.min && percentage <= g.max);
+                gradeLetter.textContent = grade ? grade.letter + ' (' + grade.points + ')' : '-';
+
+                if (error) {
+                    warning.textContent = error;
+                    warning.classList.add('show');
+                } else {
+                    warning.classList.remove('show');
+                }
+
+                lastPercentage = percentage;
+            }
+
+            // إضافة مكون جديد
+            function addComponent(name = '') {
+                const div = document.createElement('div');
+                div.className = 'component-item animate__animated animate__fadeIn';
+                div.innerHTML = `
+                    <input type="text" class="comp-name" placeholder="اسم النشاط (مثلاً: امتحان نهائي)" value="${name}">
+                    <input type="number" class="comp-obtained" min="0" step="0.01" placeholder="ادخل علامتك" value="">
+                    <input type="number" class="comp-total" min="1" step="0.01" placeholder="ادخل العلامة النهائية" value="">
+                    <button class="remove-component"><i class="fas fa-trash"></i></button>
+                `;
+
+                div.querySelector('.remove-component').addEventListener('click', () => {
+                    div.classList.add('animate__fadeOut');
+                    setTimeout(() => {
+                        div.remove();
+                        update();
+                    }, 300);
+                });
+
+                div.querySelectorAll('input').forEach(input => {
+                    input.addEventListener('input', update);
+                });
+
+                componentsList.appendChild(div);
+                update();
+            }
+
+            // استرجاع من localStorage
+            function loadSaved() {
+                const saved = localStorage.getItem('gradePredictor');
+                if (saved) {
+                    try {
+                        const data = JSON.parse(saved);
+                        componentsList.innerHTML = '';
+                        if (data.components && data.components.length) {
+                            data.components.forEach(c => {
+                                addComponent(c.name || '');
+                                const lastItem = componentsList.lastElementChild;
+                                if (lastItem) {
+                                    const obtainedInput = lastItem.querySelector('.comp-obtained');
+                                    const totalInput = lastItem.querySelector('.comp-total');
+                                    if (c.obtained !== undefined) obtainedInput.value = c.obtained;
+                                    if (c.total !== undefined) totalInput.value = c.total;
+                                }
+                            });
+                        } else {
+                            addComponent('ميدتيرم');
+                        }
+                        bonusInput.value = data.bonus || 0;
+                    } catch (e) {
+                        addComponent('ميدتيرم');
+                    }
+                } else {
+                    addComponent('ميدتيرم');
+                }
+                update();
+            }
+
+            // حفظ
+            saveBtn.addEventListener('click', () => {
+                const items = document.querySelectorAll('.component-item');
+                const components = [];
+                items.forEach(item => {
+                    components.push({
+                        name: item.querySelector('.comp-name').value,
+                        obtained: item.querySelector('.comp-obtained').value,
+                        total: item.querySelector('.comp-total').value
+                    });
+                });
+                const data = { components, bonus: bonusInput.value };
+                localStorage.setItem('gradePredictor', JSON.stringify(data));
+                alert('تم الحفظ');
+            });
+
+            // إعادة تعيين
+            resetBtn.addEventListener('click', () => {
+                if (confirm('مسح جميع البيانات؟')) {
+                    localStorage.removeItem('gradePredictor');
+                    componentsList.innerHTML = '';
+                    bonusInput.value = 0;
+                    addComponent('ميدتيرم');
+                }
+            });
+
+            // مستمع البونص
+            bonusInput.addEventListener('input', update);
+
+            // زر الإضافة
+            addBtn.addEventListener('click', () => addComponent(''));
+
+            // زر الاحتفال - يجنن الصفحة
+            partyBtn.addEventListener('click', () => {
+                launchConfetti(); // أولاً نطلق كونفيتي
+
+                // تفعيل وضع الحفلة (تأثيرات متكررة)
+                if (!partyActive) {
+                    partyActive = true;
+                    document.body.classList.add('party-mode');
+                    
+                    // وميض الألوان كل 200 مللي
+                    partyInterval = setInterval(() => {
+                        // تغيير خلفية البطاقة الرئيسية بشكل عشوائي
+                        const hue = Math.floor(Math.random() * 360);
+                        predictorCard.style.backgroundColor = `hsl(${hue}, 70%, 80%)`;
+                        
+                        // تغيير لون النص بشكل عشوائي
+                        finalGrade.style.color = `hsl(${hue}, 100%, 50%)`;
+                        gradeLetter.style.color = `hsl(${hue+30}, 100%, 50%)`;
+                        
+                        // دوران زر الاحتفال
+                        partyBtn.style.transform = `rotate(${Math.random()*20-10}deg)`;
+                    }, 200);
+
+                    // إطلاق كونفيتي كل ثانية
+                    const confettiInterval = setInterval(launchConfetti, 1000);
+
+                    // إيقاف بعد 10 ثواني تلقائياً
+                    setTimeout(() => {
+                        clearInterval(partyInterval);
+                        clearInterval(confettiInterval);
+                        document.body.classList.remove('party-mode');
+                        predictorCard.style.backgroundColor = '';
+                        finalGrade.style.color = '';
+                        gradeLetter.style.color = '';
+                        partyBtn.style.transform = '';
+                        partyActive = false;
+                    }, 10000);
+                } else {
+                    // إذا كان الحزب نشطاً، نوقف ونعيد تشغيل (إعادة تعيين المؤقت)
+                    clearInterval(partyInterval);
+                    document.body.classList.remove('party-mode');
+                    predictorCard.style.backgroundColor = '';
+                    finalGrade.style.color = '';
+                    gradeLetter.style.color = '';
+                    partyBtn.style.transform = '';
+                    partyActive = false;
+                    // نعيد تفعيل الحزب
+                    partyBtn.click();
+                }
+            });
+
+            // بدء التشغيل
+            loadSaved();
+
+            // تهيئة القوائم المنسدلة
+            setTimeout(() => {
+                if (typeof firebase !== 'undefined') {
+                    const db = firebase.firestore();
+                    db.collection('subjects').get().then(snapshot => {
+                        const subjects = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                        const compulsory = subjects.filter(s => s.type === 'university_compulsory');
+                        const elective = subjects.filter(s => s.type === 'university_elective');
+                        document.getElementById('compulsoryNavMenu').innerHTML = compulsory.map(s => `<a href="subject.html?id=${s.id}" class="university-subject-item">${s.name}</a>`).join('');
+                        document.getElementById('electiveNavMenu').innerHTML = elective.map(s => `<a href="subject.html?id=${s.id}" class="university-subject-item">${s.name}</a>`).join('');
+                    }).catch(() => {});
+                }
+            }, 1000);
+        })();
+    </script>
+
+    <!-- تحسينات القائمة للجوال -->
+    <script>
+        (function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+
+                navMenu.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth <= 768) {
+                            menuToggle.classList.remove('active');
+                            navMenu.classList.remove('active');
+                        }
+                    });
+                });
+            }
+
+            const dropdownToggles = document.querySelectorAll('.nav-dropdown > .dropdown-toggle');
+            
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const parent = this.closest('.nav-dropdown');
+                        const dropdownMenu = parent.querySelector('.dropdown-menu');
+                        
+                        document.querySelectorAll('.nav-dropdown .dropdown-menu.show').forEach(menu => {
+                            if (menu !== dropdownMenu) {
+                                menu.classList.remove('show');
+                            }
+                        });
+                        
+                        dropdownMenu.classList.toggle('show');
+                    }
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.nav-dropdown')) {
+                    document.querySelectorAll('.nav-dropdown .dropdown-menu.show').forEach(menu => {
+                        menu.classList.remove('show');
+                    });
+                }
+            });
+
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    if (navMenu) navMenu.classList.remove('active');
+                    if (menuToggle) menuToggle.classList.remove('active');
+                    document.querySelectorAll('.nav-dropdown .dropdown-menu.show').forEach(menu => {
+                        menu.classList.remove('show');
+                    });
+                }
+            });
+        })();
+    </script>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EDRH4592Q7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-EDRH4592Q7');
+</script>
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EDRH4592Q7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-EDRH4592Q7');
+</script>
+<script>
+    // إصلاح مشكلة زر الثيم في هذه الصفحة فقط
+    (function() {
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', fixThemeToggle);
+        } else {
+            fixThemeToggle();
+        }
+
+        function fixThemeToggle() {
+            const themeToggle = document.querySelector('.theme-toggle');
+            if (!themeToggle) return;
+
+            // إزالة المستمع القديم
+            if (themeToggle._clickHandler) {
+                themeToggle.removeEventListener('click', themeToggle._clickHandler);
+            }
+
+            // مستمع جديد
+            const clickHandler = function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                document.body.classList.toggle('dark-theme');
+                const icon = this.querySelector('i');
+                const isDark = document.body.classList.contains('dark-theme');
+                if (icon) {
+                    icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+                }
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            };
+
+            themeToggle._clickHandler = clickHandler;
+            themeToggle.addEventListener('click', clickHandler);
+
+            // تطبيق الثيم المحفوظ
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                const icon = themeToggle.querySelector('i');
+                if (icon) icon.className = 'fas fa-sun';
+            } else {
+                document.body.classList.remove('dark-theme');
+                const icon = themeToggle.querySelector('i');
+                if (icon) icon.className = 'fas fa-moon';
+            }
+        }
+    })();
+</script>
+    <script src="app.js"></script>
+
+
+</body>
+</html>
