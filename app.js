@@ -2,7 +2,7 @@
 
 // Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBVtR-YEJPfTONmLO3oRv6dELMHDzfc-B8",
+  apiKey: "YOUR_APIKEY_HERE",
   authDomain: "just4just-jo.firebaseapp.com",
   projectId: "just4just-jo",
   storageBucket: "just4just-jo.firebasestorage.app",
